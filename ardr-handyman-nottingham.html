@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AR-DR Handyman Nottingham | Reliable Handyman Services</title>
+<meta name="description" content="AR-DR Handyman Nottingham — trusted local handyman for repairs, assembly, painting and small jobs across Nottingham. Call or WhatsApp for a free quote.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1E2226;
+    --paper:#F3EFE7;
+    --steel:#34506B;
+    --steel-dark:#243A4E;
+    --amber:#E2A63B;
+    --slate:#5B6470;
+    --line:#D8D1C2;
+    --white:#FFFFFF;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter', -apple-system, sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:'Archivo', sans-serif; letter-spacing:-0.01em;}
+  a{text-decoration:none; color:inherit;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:1140px; margin:0 auto; padding:0 24px;}
+
+  /* ---------- Social rail (fixed, required) ---------- */
+  .social-rail{
+    position:fixed; right:22px; top:50%; transform:translateY(-50%);
+    display:flex; flex-direction:column; gap:14px; z-index:60;
+  }
+  .social-rail a{
+    width:44px; height:44px; border-radius:10px;
+    background:var(--steel-dark);
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 4px 12px rgba(30,34,38,0.25);
+    transition:transform .18s ease, background .18s ease;
+  }
+  .social-rail a svg{width:20px; height:20px; fill:var(--paper);}
+  .social-rail a:hover{background:var(--amber); transform:translateX(-3px);}
+  .social-rail a.whatsapp{background:#2E7D57;}
+  .social-rail a.whatsapp:hover{background:var(--amber);}
+  .social-rail a.call{background:var(--amber);}
+  .social-rail a.call svg{fill:var(--ink);}
+  .social-rail a.call:hover{background:var(--steel-dark);}
+  .social-rail a.call:hover svg{fill:var(--paper);}
+
+  @media (max-width:640px){
+    .social-rail{right:10px; gap:10px;}
+    .social-rail a{width:38px; height:38px; border-radius:8px;}
+    .social-rail a svg{width:17px; height:17px;}
+  }
+
+  /* ---------- Tape-measure divider (signature motif) ---------- */
+  .ruler{
+    height:22px;
+    background-image: repeating-linear-gradient(
+      to right,
+      var(--line) 0, var(--line) 1px,
+      transparent 1px, transparent 24px
+    );
+    background-position: 0 100%;
+    background-repeat: repeat-x;
+    background-size: 24px 12px;
+    position:relative;
+    opacity:0.9;
+  }
+  .ruler::before{
+    content:"";
+    position:absolute; left:0; right:0; bottom:0; height:1px;
+    background:var(--line);
+  }
+
+  /* ---------- Header ---------- */
+  header{
+    background:var(--ink);
+    color:var(--paper);
+    padding:18px 0;
+    position:sticky; top:0; z-index:50;
+    border-bottom:3px solid var(--amber);
+  }
+  header .wrap{display:flex; align-items:center; justify-content:space-between;}
+  .logo{font-family:'Archivo', sans-serif; font-weight:900; font-size:1.35rem; letter-spacing:-0.01em;}
+  .logo span{color:var(--amber);}
+  .logo small{display:block; font-family:'Inter'; font-weight:500; font-size:0.62rem; letter-spacing:0.14em; text-transform:uppercase; color:#B9BEC4; margin-top:2px;}
+  nav{display:flex; gap:28px; font-size:0.92rem; font-weight:500;}
+  nav a:hover{color:var(--amber);}
+  .header-cta{
+    background:var(--amber); color:var(--ink); font-weight:600;
+    padding:10px 18px; border-radius:6px; font-size:0.88rem;
+    white-space:nowrap;
+  }
+  .header-cta:hover{background:#F0BB5E;}
+  @media (max-width:800px){ nav{display:none;} }
+
+  .menu-toggle{
+    display:none;
+    background:none;
+    border:none;
+    color:var(--paper);
+    padding:6px;
+    cursor:pointer;
+  }
+  @media (max-width:800px){
+    .menu-toggle{display:flex; align-items:center; justify-content:center;}
+  }
+  .mobile-menu{
+    display:none;
+    position:absolute;
+    top:100%;
+    left:0;
+    right:0;
+    background:var(--ink);
+    flex-direction:column;
+    padding:12px 24px;
+    border-bottom:3px solid var(--amber);
+  }
+  .mobile-menu.open{display:flex;}
+  .mobile-menu a{
+    color:var(--paper);
+    padding:12px 0;
+    font-size:0.95rem;
+    font-weight:600;
+    border-bottom:1px solid rgba(255,255,255,0.1);
+  }
+  .mobile-menu a:last-child{border-bottom:none;}
+  body:has(.mobile-menu.open) .social-rail{
+    display:none;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    background:
+      linear-gradient(160deg, rgba(30,34,38,0.94), rgba(36,58,78,0.9)),
+      repeating-linear-gradient(45deg, rgba(255,255,255,0.03) 0 2px, transparent 2px 40px);
+    color:var(--paper);
+    padding:88px 0 70px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero .wrap{display:grid; grid-template-columns:1.15fr 0.85fr; gap:48px; align-items:center;}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:0.78rem; font-weight:600; letter-spacing:0.12em; text-transform:uppercase;
+    color:var(--amber); margin-bottom:18px;
+  }
+  .eyebrow::before{content:""; width:26px; height:2px; background:var(--amber);}
+  .hero h1{font-size:2.9rem; font-weight:900; line-height:1.08; margin-bottom:18px;}
+  .hero h1 em{font-style:normal; color:var(--amber);}
+  .hero p.lead{font-size:1.08rem; color:#D9DCE0; max-width:480px; margin-bottom:30px;}
+  .hero-ctas{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    padding:14px 26px; border-radius:7px; font-weight:600; font-size:0.95rem;
+    transition:transform .15s ease, background .15s ease;
+  }
+  .btn-primary{background:var(--amber); color:var(--ink);}
+  .btn-primary:hover{transform:translateY(-2px); background:#F0BB5E;}
+  .btn-outline{border:1.5px solid rgba(243,239,231,0.4); color:var(--paper);}
+  .btn-outline:hover{border-color:var(--amber); color:var(--amber);}
+
+  .hero-panel{
+    background:rgba(243,239,231,0.06);
+    border:1px solid rgba(243,239,231,0.16);
+    border-radius:14px;
+    padding:28px;
+    backdrop-filter:blur(2px);
+  }
+  .hero-panel h3{font-size:0.85rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--amber); margin-bottom:16px;}
+  .job-card{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:12px 0; border-bottom:1px dashed rgba(243,239,231,0.2);
+    font-size:0.92rem;
+  }
+  .job-card:last-child{border-bottom:none;}
+  .job-card b{font-family:'Archivo'; font-weight:800; color:var(--paper);}
+  .job-card span{color:var(--amber); font-weight:700;}
+
+  /* ---------- Section shared ---------- */
+  section{padding:74px 0;}
+  .section-head{max-width:620px; margin-bottom:44px;}
+  .section-head .eyebrow{color:var(--steel);}
+  .section-head .eyebrow::before{background:var(--steel);}
+  .section-head h2{font-size:2.1rem; font-weight:800; margin-bottom:12px;}
+  .section-head p{color:var(--slate); font-size:1.02rem;}
+
+  /* ---------- Services (job-ticket cards) ---------- */
+  .services{background:var(--white);}
+  .grid-services{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+  .ticket{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:26px 24px 22px;
+    position:relative;
+  }
+  .ticket::before{
+    content:"";
+    position:absolute; top:-1px; left:24px; right:24px; height:8px;
+    background:
+      radial-gradient(circle at 8px 0, transparent 6px, var(--paper) 6.5px) top left/16px 8px repeat-x;
+  }
+  .ticket .tnum{
+    font-family:'Archivo'; font-weight:900; font-size:0.75rem;
+    color:var(--steel); letter-spacing:0.08em; margin-bottom:10px;
+  }
+  .ticket h3{font-size:1.15rem; margin-bottom:8px;}
+  .ticket p{color:var(--slate); font-size:0.93rem; margin-bottom:12px;}
+  .ticket .price{
+    font-family:'Archivo'; font-weight:800; font-size:0.95rem; color:var(--ink);
+    border-top:1px dashed var(--line); padding-top:12px;
+  }
+  .ticket .price span{color:var(--steel); font-weight:600; font-size:0.8rem;}
+  @media (max-width:900px){ .grid-services{grid-template-columns:1fr 1fr;} }
+  @media (max-width:600px){ .grid-services{grid-template-columns:1fr;} }
+
+  /* ---------- About/Trust ---------- */
+  .about{background:var(--ink); color:var(--paper);}
+  .about .wrap{display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center;}
+  .about .section-head .eyebrow{color:var(--amber);}
+  .about .section-head .eyebrow::before{background:var(--amber);}
+  .about h2{font-size:2.1rem; font-weight:800; margin-bottom:16px;}
+  .about p{color:#CBD0D5; margin-bottom:16px; max-width:500px;}
+  .trust-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .trust-item{
+    background:rgba(243,239,231,0.05);
+    border:1px solid rgba(243,239,231,0.14);
+    border-radius:10px; padding:20px;
+  }
+  .trust-item b{display:block; font-family:'Archivo'; font-size:1.5rem; color:var(--amber); margin-bottom:4px;}
+  .trust-item span{font-size:0.85rem; color:#B9BEC4;}
+
+  /* ---------- Area covered ---------- */
+  .areas{background:var(--paper);}
+  .area-tags{display:flex; flex-wrap:wrap; gap:10px;}
+  .area-tags span{
+    background:var(--white); border:1px solid var(--line);
+    padding:9px 16px; border-radius:20px; font-size:0.88rem; font-weight:500; color:var(--slate);
+  }
+
+  /* ---------- Contact ---------- */
+  .contact{background:var(--steel); color:var(--paper);}
+  .contact .wrap{display:grid; grid-template-columns:1.1fr 0.9fr; gap:48px; align-items:start;}
+  .contact .section-head .eyebrow{color:var(--amber);}
+  .contact .section-head .eyebrow::before{background:var(--amber);}
+  .contact h2{font-size:2.1rem; font-weight:800; margin-bottom:14px;}
+  .contact p{color:#DCE3E9; margin-bottom:26px; max-width:460px;}
+  .contact-card{
+    background:rgba(243,239,231,0.08);
+    border:1px solid rgba(243,239,231,0.18);
+    border-radius:12px; padding:30px;
+  }
+  .contact-card h3{font-size:1rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--amber); margin-bottom:18px;}
+  .contact-row{display:flex; align-items:center; gap:12px; padding:12px 0; border-bottom:1px dashed rgba(243,239,231,0.2);}
+  .contact-row:last-child{border-bottom:none;}
+  .contact-row svg{width:20px; height:20px; fill:var(--amber); flex-shrink:0;}
+  .contact-row a{font-weight:600;}
+  .contact-row a:hover{color:var(--amber);}
+  .contact .hero-ctas{margin-top:22px;}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--ink); color:#9BA2A9; padding:32px 0; font-size:0.85rem;}
+  footer .wrap{display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;}
+  footer b{color:var(--paper);}
+
+  @media (max-width:860px){
+    .hero .wrap, .about .wrap, .contact .wrap{grid-template-columns:1fr;}
+    .hero{padding:64px 0 48px; text-align:left;}
+    .hero h1{font-size:2.15rem;}
+  }
+</style>
+</head>
+<body>
+
+  <!-- Fixed vertical social/contact rail -->
+  <div class="social-rail">
+    <a href="#" aria-label="Facebook">
+      <svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12"/></svg>
+    </a>
+    <a href="#" aria-label="Instagram">
+      <svg viewBox="0 0 24 24"><path d="M12 2c-2.7 0-3.05.01-4.12.06-1.06.05-1.79.22-2.43.47-.66.26-1.22.6-1.77 1.16-.56.55-.9 1.11-1.16 1.77-.25.64-.42 1.37-.47 2.43C2 8.95 2 9.3 2 12s.01 3.05.06 4.12c.05 1.06.22 1.79.47 2.43.26.66.6 1.22 1.16 1.77.55.56 1.11.9 1.77 1.16.64.25 1.37.42 2.43.47C8.95 22 9.3 22 12 22s3.05-.01 4.12-.06c1.06-.05 1.79-.22 2.43-.47.66-.26 1.22-.6 1.77-1.16.56-.55.9-1.11 1.16-1.77.25-.64.42-1.37.47-2.43.05-1.07.06-1.42.06-4.12s-.01-3.05-.06-4.12c-.05-1.06-.22-1.79-.47-2.43-.26-.66-.6-1.22-1.16-1.77-.55-.56-1.11-.9-1.77-1.16-.64-.25-1.37-.42-2.43-.47C15.05 2.01 14.7 2 12 2m0 1.8c2.66 0 2.97.01 4.02.06.97.04 1.5.2 1.85.34.46.18.79.4 1.14.75.35.35.57.68.75 1.14.14.35.3.88.34 1.85.05 1.05.06 1.36.06 4.02s-.01 2.97-.06 4.02c-.04.97-.2 1.5-.34 1.85-.18.46-.4.79-.75 1.14-.35.35-.68.57-1.14.75-.35.14-.88.3-1.85.34-1.05.05-1.36.06-4.02.06s-2.97-.01-4.02-.06c-.97-.04-1.5-.2-1.85-.34-.46-.18-.79-.4-1.14-.75-.35-.35-.57-.68-.75-1.14-.14-.35-.3-.88-.34-1.85C3.8 14.97 3.8 14.66 3.8 12s.01-2.97.06-4.02c.04-.97.2-1.5.34-1.85.18-.46.4-.79.75-1.14.35-.35.68-.57 1.14-.75.35-.14.88-.3 1.85-.34C9.03 3.8 9.34 3.8 12 3.8m0 3.05a5.15 5.15 0 1 0 0 10.3 5.15 5.15 0 0 0 0-10.3m0 8.5a3.35 3.35 0 1 1 0-6.7 3.35 3.35 0 0 1 0 6.7m5.35-8.7a1.2 1.2 0 1 1-2.4 0 1.2 1.2 0 0 1 2.4 0"/></svg>
+    </a>
+    <a href="https://wa.me/447441426191" class="whatsapp" aria-label="WhatsApp" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill-rule="evenodd"><path d="M12.02 2C6.5 2 2 6.5 2 12.02c0 1.77.47 3.45 1.28 4.9L2 22l5.2-1.36a10 10 0 0 0 4.82 1.23h.01c5.52 0 10-4.5 10-10.02C22 6.5 17.53 2 12.02 2m0 18.3c-1.5 0-2.98-.4-4.27-1.16l-.3-.18-3.08.8.82-3-.2-.31a8.27 8.27 0 0 1-1.28-4.43c0-4.58 3.73-8.3 8.32-8.3 2.22 0 4.3.87 5.87 2.44a8.24 8.24 0 0 1 2.43 5.87c0 4.58-3.73 8.27-8.31 8.27m4.55-6.2c-.25-.12-1.47-.72-1.7-.8-.23-.09-.4-.12-.56.12-.17.25-.65.8-.8.96-.14.17-.29.19-.54.06-.25-.12-1.05-.38-2-1.23a7.5 7.5 0 0 1-1.38-1.72c-.15-.25-.02-.38.11-.5.11-.11.25-.29.37-.44.12-.14.16-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.4-.42-.56-.42h-.48c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.08 0 1.22.89 2.4 1.02 2.57.12.17 1.75 2.67 4.24 3.74.59.26 1.05.4 1.41.52.59.19 1.13.16 1.55.1.47-.07 1.47-.6 1.68-1.18.2-.58.2-1.07.14-1.18-.06-.1-.23-.17-.48-.29"/></svg>
+    </a>
+    <a href="tel:+447441426191" class="call" aria-label="Call AR-DR Handyman">
+      <svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.9 15.9 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.4 21 3 13.6 3 4.6c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1z"/></svg>
+    </a>
+  </div>
+
+  <header>
+    <div class="wrap">
+      <div class="logo">AR-DR <span>Handyman</span>
+        <small>Nottingham &middot; General Building &amp; Repairs</small>
+      </div>
+      <nav>
+        <a href="#services">Services</a>
+        <a href="#about">Why Us</a>
+        <a href="#areas">Areas Covered</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a href="tel:+447441426191" class="header-cta">Call 07441 426191</a>
+      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+      <div class="mobile-menu" id="mobileMenu">
+        <a href="#services">Services</a>
+        <a href="#about">Why Us</a>
+        <a href="#areas">Areas Covered</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow">Local &amp; Reliable</div>
+        <h1>Nottingham's go-to handyman for jobs done <em>properly,</em> first time.</h1>
+        <p class="lead">From a wobbly shelf to a full room of small repairs — AR-DR Handyman turns your to-do list into a done list. Fully equipped, punctual, and upfront about pricing before we start.</p>
+        <div class="hero-ctas">
+          <a href="tel:+447441426191" class="btn btn-primary">Call 07441 426191</a>
+          <a href="https://wa.me/447441426191" class="btn btn-outline" target="_blank" rel="noopener">WhatsApp for a Quote</a>
+        </div>
+      </div>
+      <div class="hero-panel">
+        <h3>Typical Call-Outs This Week</h3>
+        <div class="job-card"><b>TV wall mount, Beeston</b><span>Fixed</span></div>
+        <div class="job-card"><b>Fence panel repair, Wollaton</b><span>Fixed</span></div>
+        <div class="job-card"><b>Kitchen shelving, West Bridgford</b><span>Fixed</span></div>
+        <div class="job-card"><b>Sticking front door, Mapperley</b><span>Fixed</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ruler"></div>
+
+  <section class="services" id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">What We Fix</div>
+        <h2>Services, priced plainly</h2>
+        <p>Every job gets a clear price or hourly rate before any work begins — no surprises on the invoice.</p>
+      </div>
+      <div class="grid-services">
+        <div class="ticket">
+          <div class="tnum">JOB 01</div>
+          <h3>General Repairs</h3>
+          <p>Sticking doors, loose hinges, squeaky floorboards, cupboard fixes and the small jobs that pile up.</p>
+          <div class="price">From £45 <span>/ first hour</span></div>
+        </div>
+        <div class="ticket">
+          <div class="tnum">JOB 02</div>
+          <h3>Flat-Pack Assembly</h3>
+          <p>Wardrobes, desks, bed frames and storage units built properly and levelled — box to finished room.</p>
+          <div class="price">From £40 <span>/ item</span></div>
+        </div>
+        <div class="ticket">
+          <div class="tnum">JOB 03</div>
+          <h3>Shelving &amp; TV Mounting</h3>
+          <p>Floating shelves, brackets and wall-mounted TVs fitted securely into stud or masonry walls.</p>
+          <div class="price">From £55 <span>/ job</span></div>
+        </div>
+        <div class="ticket">
+          <div class="tnum">JOB 04</div>
+          <h3>Painting &amp; Touch-Ups</h3>
+          <p>Scuffed walls, skirting boards and ceilings refreshed — ideal ahead of a viewing or move-in.</p>
+          <div class="price">From £120 <span>/ room</span></div>
+        </div>
+        <div class="ticket">
+          <div class="tnum">JOB 05</div>
+          <h3>Fencing &amp; Garden Repairs</h3>
+          <p>Panel replacement, post resets, gate realignment and general outdoor timber repairs.</p>
+          <div class="price">From £65 <span>/ panel</span></div>
+        </div>
+        <div class="ticket">
+          <div class="tnum">JOB 06</div>
+          <h3>Tiling &amp; Grouting</h3>
+          <p>Cracked tiles replaced and tired grout lines restored in kitchens, bathrooms and utility rooms.</p>
+          <div class="price">From £75 <span>/ job</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="wrap">
+      <div>
+        <div class="section-head" style="margin-bottom:20px;">
+          <div class="eyebrow">Why Nottingham Chooses Us</div>
+          <h2>One call, one tradesman, one clear price.</h2>
+        </div>
+        <p>AR-DR Handyman was set up to take the hassle out of small home repairs — no chasing multiple tradesmen, no vague quotes. We turn up on time, bring the right tools for the job, and leave your home as tidy as we found it.</p>
+        <p>Jobs are scoped and priced before work starts, and we're happy to send photos or a short video update once the work is complete.</p>
+      </div>
+      <div class="trust-grid">
+        <div class="trust-item"><b>Same-Week</b><span>Availability for most call-outs</span></div>
+        <div class="trust-item"><b>Fixed-Price</b><span>Quotes agreed before work begins</span></div>
+        <div class="trust-item"><b>Fully Equipped</b><span>Own tools, ladders &amp; materials</span></div>
+        <div class="trust-item"><b>Tidy Finish</b><span>Clean up after every job</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="areas" id="areas">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Coverage</div>
+        <h2>Areas we cover across Nottingham</h2>
+        <p>Based centrally, with regular call-outs across the city and surrounding suburbs. Outside these areas? Get in touch — we may still be able to help.</p>
+      </div>
+      <div class="area-tags">
+        <span>City Centre</span>
+        <span>West Bridgford</span>
+        <span>Beeston</span>
+        <span>Wollaton</span>
+        <span>Mapperley</span>
+        <span>Arnold</span>
+        <span>Bulwell</span>
+        <span>Clifton</span>
+        <span>Sherwood</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div>
+        <div class="section-head" style="margin-bottom:20px;">
+          <div class="eyebrow">Get In Touch</div>
+          <h2>Book your handyman or ask for a quote</h2>
+        </div>
+        <p>Describe the job by phone or WhatsApp — with a photo if you have one — and we'll come back with a time slot and price, usually within the hour.</p>
+        <div class="hero-ctas">
+          <a href="tel:+447441426191" class="btn btn-primary">Call Now</a>
+          <a href="https://wa.me/447441426191" class="btn btn-outline" target="_blank" rel="noopener">Message on WhatsApp</a>
+        </div>
+      </div>
+      <div class="contact-card">
+        <h3>Contact Details</h3>
+        <div class="contact-row">
+          <svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.9 15.9 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.4 21 3 13.6 3 4.6c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1z"/></svg>
+          <a href="tel:+447441426191">+44 7441 426191</a>
+        </div>
+        <div class="contact-row">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7m0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5"/></svg>
+          <span>Nottingham &amp; surrounding areas, UK</span>
+        </div>
+        <div class="contact-row">
+          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20m1 5v5.4l4.2 2.5-.7 1.2L11 13V7z"/></svg>
+          <span>Mon&ndash;Sat, 8:00&ndash;18:00</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div><b>AR-DR Handyman</b> — Nottingham, UK</div>
+      <div>&copy; 2026 AR-DR Handyman. All rights reserved.</div>
+    </div>
+  </footer>
+
+<script>
+  const menuToggle = document.querySelector('.menu-toggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+
+  menuToggle.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', isOpen);
+  });
+
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    const isClickInside = mobileMenu.contains(e.target) || menuToggle.contains(e.target);
+    if (!isClickInside && mobileMenu.classList.contains('open')) {
+      mobileMenu.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    }
+  });
+</script>
+</body>
+</html>

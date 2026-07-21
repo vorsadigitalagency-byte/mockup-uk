@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mobile Car Valeting Nottingham | Professional Car Valeting That Comes To You</title>
+<meta name="description" content="Fully mobile car valeting across Nottingham. We bring the equipment to your home or workplace for a showroom finish, inside and out.">
+<style>
+  :root{
+    --navy:#0f2438;
+    --navy-dark:#081420;
+    --blue:#1f6feb;
+    --ice:#eef4fa;
+    --silver:#c9d6e3;
+    --text:#1b2733;
+    --white:#ffffff;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    font-family:'Segoe UI', Arial, sans-serif;
+    color:var(--text);
+    background:var(--white);
+    line-height:1.6;
+  }
+  a{text-decoration:none;color:inherit;}
+  img{max-width:100%;display:block;}
+  .container{max-width:1150px;margin:0 auto;padding:0 20px;}
+
+  /* NAV */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:var(--navy);
+    padding:14px 0;
+  }
+  header .container{display:flex;justify-content:space-between;align-items:center;}
+  .logo{color:var(--white);font-weight:700;font-size:1.25rem;letter-spacing:0.5px;}
+  .logo span{color:var(--blue);}
+  nav a{color:var(--silver);margin-left:24px;font-size:0.95rem;font-weight:500;}
+  nav a:hover{color:var(--white);}
+  .nav-cta{
+    background:var(--blue);color:var(--white)!important;
+    padding:9px 18px;border-radius:6px;margin-left:24px;
+  }
+  .nav-toggle{display:none;}
+
+  /* HERO */
+  .hero{
+    background:linear-gradient(135deg,var(--navy) 0%, var(--navy-dark) 100%);
+    color:var(--white);
+    padding:80px 0 90px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;right:-120px;top:-80px;
+    width:420px;height:420px;border-radius:50%;
+    background:radial-gradient(circle, rgba(31,111,235,0.25) 0%, transparent 70%);
+  }
+  .hero-inner{max-width:640px;position:relative;z-index:2;}
+  .hero-tag{
+    display:inline-block;background:rgba(31,111,235,0.15);
+    color:#7fb3ff;border:1px solid rgba(127,179,255,0.3);
+    padding:6px 14px;border-radius:20px;font-size:0.8rem;
+    letter-spacing:0.5px;text-transform:uppercase;margin-bottom:20px;
+  }
+  .hero h1{font-size:2.6rem;line-height:1.2;margin-bottom:18px;font-weight:800;}
+  .hero p{font-size:1.1rem;color:var(--silver);margin-bottom:30px;max-width:520px;}
+  .hero-btns{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{
+    display:inline-block;padding:14px 26px;border-radius:6px;
+    font-weight:600;font-size:0.95rem;transition:transform 0.15s ease;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{background:var(--blue);color:var(--white);}
+  .btn-outline{border:1px solid var(--silver);color:var(--white);}
+  .hero-points{display:flex;gap:28px;margin-top:36px;flex-wrap:wrap;}
+  .hero-points div{font-size:0.9rem;color:var(--silver);}
+  .hero-points strong{display:block;color:var(--white);font-size:1.3rem;}
+
+  /* SECTION HEADERS */
+  .section{padding:80px 0;}
+  .section-head{text-align:center;max-width:600px;margin:0 auto 50px;}
+  .section-head .eyebrow{
+    color:var(--blue);font-weight:700;font-size:0.85rem;
+    text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;
+  }
+  .section-head h2{font-size:2rem;margin-bottom:12px;color:var(--navy);}
+  .section-head p{color:#5a6b7a;}
+
+  /* SERVICES */
+  .services-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:24px;
+  }
+  .service-card{
+    background:var(--ice);border-radius:10px;padding:32px 26px;
+    border-top:3px solid var(--blue);
+    transition:box-shadow 0.2s ease;
+  }
+  .service-card:hover{box-shadow:0 10px 30px rgba(15,36,56,0.1);}
+  .service-card h3{color:var(--navy);margin-bottom:10px;font-size:1.15rem;}
+  .service-card p{color:#5a6b7a;font-size:0.95rem;margin-bottom:14px;}
+  .price-tag{font-weight:700;color:var(--blue);font-size:1.05rem;}
+  .price-tag small{color:#5a6b7a;font-weight:400;font-size:0.8rem;}
+
+  /* ABOUT / TRUST */
+  .about{background:var(--navy);color:var(--white);}
+  .about-grid{
+    display:grid;grid-template-columns:1.1fr 1fr;gap:50px;align-items:center;
+  }
+  .about h2{font-size:2rem;margin-bottom:18px;}
+  .about p{color:var(--silver);margin-bottom:16px;}
+  .trust-list{list-style:none;margin-top:20px;}
+  .trust-list li{
+    padding-left:28px;position:relative;margin-bottom:14px;color:var(--silver);
+  }
+  .trust-list li::before{
+    content:"✓";position:absolute;left:0;color:var(--blue);font-weight:700;
+  }
+  .stat-box{
+    background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);
+    border-radius:10px;padding:26px;text-align:center;
+  }
+  .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .stat-box strong{display:block;font-size:1.8rem;color:var(--blue);margin-bottom:4px;}
+  .stat-box span{font-size:0.85rem;color:var(--silver);}
+
+  /* AREAS */
+  .areas{background:var(--ice);}
+  .areas-list{
+    display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:10px;
+  }
+  .areas-list span{
+    background:var(--white);border:1px solid var(--silver);
+    padding:8px 16px;border-radius:20px;font-size:0.9rem;color:var(--navy);
+  }
+
+  /* CONTACT */
+  .contact{background:var(--navy-dark);color:var(--white);}
+  .contact-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;
+  }
+  .contact h2{font-size:2rem;margin-bottom:16px;}
+  .contact p{color:var(--silver);margin-bottom:26px;}
+  .contact-methods{display:flex;flex-direction:column;gap:14px;}
+  .contact-method{
+    display:flex;align-items:center;gap:14px;background:rgba(255,255,255,0.05);
+    padding:16px 18px;border-radius:8px;border:1px solid rgba(255,255,255,0.08);
+  }
+  .contact-method .icon-circle{
+    width:42px;height:42px;border-radius:50%;background:var(--blue);
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  }
+  .contact-method .icon-circle svg{width:20px;height:20px;fill:var(--white);}
+  .contact-method div strong{display:block;font-size:0.95rem;}
+  .contact-method div span{color:var(--silver);font-size:0.85rem;}
+  .contact-form{
+    background:var(--white);border-radius:12px;padding:32px;color:var(--text);
+  }
+  .contact-form h3{color:var(--navy);margin-bottom:18px;}
+  .contact-form input, .contact-form textarea{
+    width:100%;padding:12px 14px;border:1px solid var(--silver);
+    border-radius:6px;margin-bottom:14px;font-size:0.95rem;font-family:inherit;
+  }
+  .contact-form button{
+    width:100%;background:var(--blue);color:var(--white);border:none;
+    padding:14px;border-radius:6px;font-weight:600;font-size:1rem;cursor:pointer;
+  }
+
+  /* FOOTER */
+  footer{background:var(--navy-dark);color:var(--silver);padding:30px 0;
+    border-top:1px solid rgba(255,255,255,0.08);}
+  .footer-inner{
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
+    font-size:0.85rem;
+  }
+  .footer-inner a{color:var(--silver);}
+
+  /* SOCIAL RAIL */
+  .social-rail{
+    position:fixed; right:22px; top:50%; transform:translateY(-50%);
+    display:flex; flex-direction:column; gap:14px; z-index:60;
+  }
+  .social-rail a{
+    width:44px;height:44px;border-radius:50%;
+    background:var(--navy);border:1px solid rgba(255,255,255,0.15);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 4px 14px rgba(0,0,0,0.2);
+    transition:background 0.2s ease, transform 0.2s ease;
+  }
+  .social-rail a:hover{background:var(--blue);transform:scale(1.08);}
+  .social-rail svg{width:20px;height:20px;fill:var(--white);}
+
+  @media (max-width:768px){
+    nav .nav-links-inline{display:none;}
+    .hero h1{font-size:2rem;}
+    .about-grid, .contact-grid{grid-template-columns:1fr;}
+    .stat-grid{grid-template-columns:1fr 1fr;}
+    .social-rail{right:10px;gap:10px;}
+    .social-rail a{width:38px;height:38px;}
+    .social-rail svg{width:17px;height:17px;}
+  }
+
+  .menu-toggle{
+    display:none;
+    background:none;
+    border:none;
+    color:var(--white);
+    padding:6px;
+    cursor:pointer;
+  }
+  @media (max-width:768px){
+    .menu-toggle{display:flex; align-items:center; justify-content:center;}
+  }
+  .mobile-menu{
+    display:none;
+    position:absolute;
+    top:100%;
+    left:0;
+    right:0;
+    background:var(--navy);
+    flex-direction:column;
+    padding:12px 24px;
+  }
+  .mobile-menu.open{display:flex;}
+  .mobile-menu a{
+    color:var(--white);
+    padding:12px 0;
+    font-size:0.95rem;
+    font-weight:600;
+    border-bottom:1px solid rgba(255,255,255,0.1);
+  }
+  .mobile-menu a:last-child{border-bottom:none;}
+  body:has(.mobile-menu.open) .social-rail{
+    display:none;
+  }
+  .sr-only{
+    position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+    overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;
+  }
+</style>
+</head>
+<body>
+
+<!-- FIXED SOCIAL / CONTACT ICON RAIL -->
+<div class="social-rail">
+  <a href="#" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+    <svg viewBox="0 0 24 24"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V8c0-.9.25-1.5 1.55-1.5H16.7V3.7c-.28-.04-1.2-.12-2.28-.12-2.26 0-3.8 1.38-3.8 3.9v2.4H8v3.1h2.62V21h2.88z"/></svg>
+  </a>
+  <a href="#" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+    <svg viewBox="0 0 24 24"><path d="M12 2.2c2.7 0 3 .01 4.1.06 1.05.05 1.6.22 2 .37.5.19.86.42 1.24.8.38.38.61.74.8 1.24.15.4.32.95.37 2 .05 1.1.06 1.4.06 4.1s-.01 3-.06 4.1c-.05 1.05-.22 1.6-.37 2-.19.5-.42.86-.8 1.24-.38.38-.74.61-1.24.8-.4.15-.95.32-2 .37-1.1.05-1.4.06-4.1.06s-3-.01-4.1-.06c-1.05-.05-1.6-.22-2-.37-.5-.19-.86-.42-1.24-.8-.38-.38-.61-.74-.8-1.24-.15-.4-.32-.95-.37-2-.05-1.1-.06-1.4-.06-4.1s.01-3 .06-4.1c.05-1.05.22-1.6.37-2 .19-.5.42-.86.8-1.24.38-.38.74-.61 1.24-.8.4-.15.95-.32 2-.37 1.1-.05 1.4-.06 4.1-.06M12 0C9.28 0 8.94.01 7.87.06 6.8.11 6.07.28 5.43.53c-.67.26-1.24.6-1.8 1.17-.57.56-.91 1.13-1.17 1.8-.25.64-.42 1.37-.47 2.44C1.94 6.94 1.93 7.28 1.93 10s.01 3.06.06 4.13c.05 1.06.22 1.79.47 2.43.26.67.6 1.24 1.17 1.8.56.57 1.13.91 1.8 1.17.64.25 1.37.42 2.44.47C8.94 19.99 9.28 20 12 20s3.06-.01 4.13-.06c1.06-.05 1.79-.22 2.43-.47.67-.26 1.24-.6 1.8-1.17.57-.56.91-1.13 1.17-1.8.25-.64.42-1.37.47-2.44.05-1.06.06-1.4.06-4.12s-.01-3.06-.06-4.13c-.05-1.06-.22-1.79-.47-2.43-.26-.67-.6-1.24-1.17-1.8-.56-.57-1.13-.91-1.8-1.17-.64-.25-1.37-.42-2.44-.47C15.06.01 14.72 0 12 0z"/><path d="M12 4.86A5.14 5.14 0 1 0 12 15.14 5.14 5.14 0 0 0 12 4.86zm0 8.48a3.34 3.34 0 1 1 0-6.68 3.34 3.34 0 0 1 0 6.68z"/><circle cx="17.34" cy="4.66" r="1.2"/></svg>
+  </a>
+  <a href="https://wa.me/447904294244" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24" fill-rule="evenodd"><path d="M12 2a10 10 0 0 0-8.6 15.05L2 22l5.1-1.34A10 10 0 1 0 12 2zm0 18.2a8.16 8.16 0 0 1-4.17-1.14l-.3-.18-3.03.8.81-2.95-.2-.3A8.19 8.19 0 1 1 12 20.2zm4.5-6.14c-.25-.12-1.45-.72-1.68-.8-.22-.08-.39-.12-.55.13-.16.24-.63.8-.78.96-.14.16-.28.18-.53.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.22-1.45-1.37-1.7-.14-.24-.02-.37.11-.5.11-.11.25-.28.37-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.55-1.32-.75-1.8-.2-.48-.4-.42-.55-.42h-.47c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.13 3.64.58.25 1.03.4 1.38.51.58.18 1.1.16 1.52.1.46-.07 1.45-.59 1.65-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.47-.28z"/></svg>
+  </a>
+  <a href="tel:+447904294244" aria-label="Call">
+    <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.4 21 3 13.6 3 4.6c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1.1L6.6 10.8z"/></svg>
+  </a>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="container">
+    <div class="logo">MobileValeting<span>Nottingham</span></div>
+    <nav>
+      <span class="nav-links-inline">
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#areas">Areas</a>
+        <a href="#contact">Contact</a>
+      </span>
+      <a href="tel:+447904294244" class="nav-cta">Call Now</a>
+      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+    </nav>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#areas">Areas</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container hero-inner">
+    <span class="hero-tag">Fully Mobile · We Come To You</span>
+    <h1>Professional Car Valeting, Wherever You Are In Nottingham</h1>
+    <p>From a quick refresh wash to a full interior deep clean, our mobile valeting team brings everything needed for a showroom finish straight to your driveway or workplace.</p>
+    <div class="hero-btns">
+      <a href="tel:+447904294244" class="btn btn-primary">Call +44 7904 294244</a>
+      <a href="https://wa.me/447904294244" class="btn btn-outline">Message on WhatsApp</a>
+    </div>
+    <div class="hero-points">
+      <div><strong>7 Days</strong>Booking availability</div>
+      <div><strong>Fully Equipped</strong>Own water & power</div>
+      <div><strong>Nottingham Wide</strong>City & surrounding areas</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Our Valeting Packages</div>
+      <h2>Choose The Clean That Suits Your Car</h2>
+      <p>Straightforward packages with no hidden extras. Every valet is carried out on-site using our own water supply and equipment.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <h3>Express Wash & Vac</h3>
+        <p>Exterior hand wash, wheel clean, and a full interior vacuum. Ideal for a quick refresh between deeper valets.</p>
+        <div class="price-tag">From £25 <small>/ small car</small></div>
+      </div>
+      <div class="service-card">
+        <h3>Full Valet</h3>
+        <p>Complete exterior wash and wax, interior vacuum, dashboard and door panel wipe-down, glass clean inside and out.</p>
+        <div class="price-tag">From £55 <small>/ small car</small></div>
+      </div>
+      <div class="service-card">
+        <h3>Interior Deep Clean</h3>
+        <p>Seat and carpet shampoo, steam cleaning of upholstery, odour treatment, and full interior detail for a fresh cabin.</p>
+        <div class="price-tag">From £70 <small>/ small car</small></div>
+      </div>
+      <div class="service-card">
+        <h3>Showroom Detail</h3>
+        <p>Our most thorough service: paint decontamination, machine polish, wax protection, and full interior deep clean.</p>
+        <div class="price-tag">From £120 <small>/ small car</small></div>
+      </div>
+      <div class="service-card">
+        <h3>Fleet & Business Valeting</h3>
+        <p>Scheduled valeting for company vehicles, vans, and fleets, carried out at your business premises with minimal downtime.</p>
+        <div class="price-tag">Custom quote</div>
+      </div>
+      <div class="service-card">
+        <h3>Add-On Treatments</h3>
+        <p>Pet hair removal, engine bay clean, headlight restoration, and ceramic-style sealant available on any package.</p>
+        <div class="price-tag">From £15 <small>/ add-on</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT / TRUST -->
+<section class="section about" id="about">
+  <div class="container about-grid">
+    <div>
+      <div class="eyebrow" style="color:#7fb3ff;">Why Choose Us</div>
+      <h2>Convenience Without Compromising On Quality</h2>
+      <p>We built this service around one idea: your car should get a proper valet without you having to queue at a car wash or lose half a day at a garage forecourt. Our team travels to you, fully equipped, so your car gets cleaned while you carry on with your day.</p>
+      <ul class="trust-list">
+        <li>Own water tank and generator — no need to use your supply</li>
+        <li>Fixed, upfront pricing agreed before we start</li>
+        <li>Suitable for driveways, offices, and apartment car parks</li>
+        <li>Careful, methodical process on every vehicle</li>
+      </ul>
+    </div>
+    <div class="stat-grid">
+      <div class="stat-box"><strong>100%</strong><span>Mobile service across Nottingham</span></div>
+      <div class="stat-box"><strong>7</strong><span>Days a week availability</span></div>
+      <div class="stat-box"><strong>4</strong><span>Package tiers to suit any budget</span></div>
+      <div class="stat-box"><strong>0</strong><span>Callout charge within city limits</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- AREAS -->
+<section class="section areas" id="areas">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Coverage</div>
+      <h2>Areas We Cover Around Nottingham</h2>
+      <p>Based centrally in Nottingham and covering the wider county with no extra callout fee within the city.</p>
+    </div>
+    <div class="areas-list">
+      <span>Nottingham City Centre</span>
+      <span>West Bridgford</span>
+      <span>Beeston</span>
+      <span>Arnold</span>
+      <span>Carlton</span>
+      <span>Wollaton</span>
+      <span>Hucknall</span>
+      <span>Clifton</span>
+      <span>Bulwell</span>
+      <span>Long Eaton</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section contact" id="contact">
+  <div class="container contact-grid">
+    <div>
+      <h2>Book Your Mobile Valet</h2>
+      <p>Get in touch by phone, WhatsApp, or the form and we'll confirm a time that suits you, wherever your car is parked.</p>
+      <div class="contact-methods">
+        <div class="contact-method">
+          <div class="icon-circle">
+            <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.4 21 3 13.6 3 4.6c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1.1L6.6 10.8z"/></svg>
+          </div>
+          <div><strong>Call Us</strong><span>+44 7904 294244</span></div>
+        </div>
+        <div class="contact-method">
+          <div class="icon-circle">
+            <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.05L2 22l5.1-1.34A10 10 0 1 0 12 2zm0 18.2a8.16 8.16 0 0 1-4.17-1.14l-.3-.18-3.03.8.81-2.95-.2-.3A8.19 8.19 0 1 1 12 20.2z"/></svg>
+          </div>
+          <div><strong>WhatsApp</strong><span>Message us anytime</span></div>
+        </div>
+        <div class="contact-method">
+          <div class="icon-circle">
+            <svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z"/></svg>
+          </div>
+          <div><strong>Service Area</strong><span>Nottingham & surrounding areas</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form">
+      <h3>Request a Quote</h3>
+      <form onsubmit="event.preventDefault(); alert('Thank you — this is a mockup form, no data has been sent.');">
+        <label for="rf-name" class="sr-only">Full Name</label>
+        <input type="text" id="rf-name" placeholder="Full Name" required>
+        <label for="rf-phone" class="sr-only">Phone Number</label>
+        <input type="tel" id="rf-phone" placeholder="Phone Number" required>
+        <label for="rf-vehicle" class="sr-only">Vehicle Make & Model</label>
+        <input type="text" id="rf-vehicle" placeholder="Vehicle Make & Model">
+        <label for="rf-message" class="sr-only">Preferred date/time and location</label>
+        <textarea id="rf-message" rows="3" placeholder="Preferred date/time and location"></textarea>
+        <button type="submit">Send Enquiry</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container footer-inner">
+    <div>&copy; 2026 Mobile Car Valeting Nottingham. All rights reserved.</div>
+    <div><a href="tel:+447904294244">+44 7904 294244</a> &nbsp;|&nbsp; Nottingham, UK</div>
+  </div>
+</footer>
+
+<script>
+  const menuToggle = document.querySelector('.menu-toggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+
+  menuToggle.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', isOpen);
+  });
+
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    const isClickInside = mobileMenu.contains(e.target) || menuToggle.contains(e.target);
+    if (!isClickInside && mobileMenu.classList.contains('open')) {
+      mobileMenu.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    }
+  });
+</script>
+</body>
+</html>

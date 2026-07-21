@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MFG Car Wash Centre | Premium Car Wash & Valeting in Coventry</title>
+<meta name="description" content="MFG Car Wash Centre – professional hand car wash, valeting and detailing services in Coventry. Fast, reliable, and affordable. Call +44 1727 898890.">
+<style>
+  :root{
+    --navy:#0d1b2a;
+    --blue:#1b98e0;
+    --steel:#3a506b;
+    --light:#f4f7fa;
+    --white:#ffffff;
+    --accent:#00b4d8;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif;}
+  body{background:var(--light);color:var(--navy);line-height:1.6;}
+  a{text-decoration:none;}
+  img{max-width:100%;display:block;}
+
+  /* ---------- SOCIAL RAIL ---------- */
+  .social-rail{
+    position:fixed; right:22px; top:50%; transform:translateY(-50%);
+    display:flex; flex-direction:column; gap:14px; z-index:60;
+  }
+  .social-rail a{
+    width:46px;height:46px;border-radius:50%;
+    background:var(--navy);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 4px 12px rgba(0,0,0,0.25);
+    transition:transform 0.2s ease, background 0.2s ease;
+  }
+  .social-rail a:hover{background:var(--accent);transform:scale(1.08);}
+  .social-rail svg{width:22px;height:22px;fill:var(--white);}
+
+  @media(max-width:600px){
+    .social-rail{right:10px;gap:10px;}
+    .social-rail a{width:38px;height:38px;}
+    .social-rail svg{width:18px;height:18px;}
+  }
+
+  /* ---------- HEADER / NAV ---------- */
+  header{
+    background:var(--navy);
+    padding:18px 6%;
+    display:flex;justify-content:space-between;align-items:center;
+    position:sticky;top:0;z-index:50;
+  }
+  header .logo{color:var(--white);font-size:1.4rem;font-weight:700;letter-spacing:0.5px;}
+  header .logo span{color:var(--accent);}
+  nav a{color:var(--white);margin-left:24px;font-size:0.95rem;font-weight:500;}
+  nav a:hover{color:var(--accent);}
+  .nav-toggle{display:none;}
+
+  @media(max-width:768px){
+    nav{display:none;}
+  }
+
+  .menu-toggle{
+    display:none;
+    background:none;
+    border:none;
+    color:var(--white);
+    padding:6px;
+    cursor:pointer;
+  }
+  @media(max-width:768px){
+    .menu-toggle{display:flex; align-items:center; justify-content:center;}
+  }
+  .mobile-menu{
+    display:none;
+    position:absolute;
+    top:100%;
+    left:0;
+    right:0;
+    background:var(--navy);
+    flex-direction:column;
+    padding:12px 6%;
+    border-top:1px solid rgba(255,255,255,0.1);
+  }
+  .mobile-menu.open{display:flex;}
+  .mobile-menu a{
+    color:var(--white);
+    padding:12px 0;
+    font-size:0.95rem;
+    font-weight:500;
+    border-bottom:1px solid rgba(255,255,255,0.08);
+  }
+  .mobile-menu a:last-child{border-bottom:none;}
+  body:has(.mobile-menu.open) .social-rail{
+    display:none;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:linear-gradient(135deg, var(--navy) 0%, var(--steel) 100%);
+    color:var(--white);
+    padding:100px 6% 90px;
+    text-align:center;
+  }
+  .hero h1{
+    font-size:2.6rem;
+    font-weight:800;
+    margin-bottom:16px;
+  }
+  .hero h1 .highlight{color:var(--accent);}
+  .hero p{
+    font-size:1.15rem;
+    max-width:640px;
+    margin:0 auto 32px;
+    color:#dbe4ec;
+  }
+  .btn-group{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+  .btn{
+    padding:14px 30px;
+    border-radius:6px;
+    font-weight:700;
+    font-size:1rem;
+    display:inline-block;
+    transition:all 0.2s ease;
+  }
+  .btn-primary{background:var(--accent);color:var(--navy);}
+  .btn-primary:hover{background:var(--blue);}
+  .btn-outline{border:2px solid var(--white);color:var(--white);}
+  .btn-outline:hover{background:var(--white);color:var(--navy);}
+
+  /* ---------- SERVICES ---------- */
+  .services{padding:80px 6%;background:var(--white);}
+  .section-title{text-align:center;margin-bottom:50px;}
+  .section-title h2{font-size:2rem;font-weight:800;color:var(--navy);}
+  .section-title p{color:var(--steel);margin-top:10px;font-size:1.05rem;}
+
+  .service-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:28px;
+  }
+  .service-card{
+    background:var(--light);
+    border-radius:10px;
+    padding:32px 26px;
+    border-top:4px solid var(--accent);
+    transition:transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .service-card:hover{transform:translateY(-6px);box-shadow:0 10px 24px rgba(0,0,0,0.1);}
+  .service-card h3{font-size:1.25rem;margin-bottom:10px;color:var(--navy);}
+  .service-card p{color:var(--steel);font-size:0.95rem;margin-bottom:16px;}
+  .price-tag{font-weight:800;color:var(--blue);font-size:1.15rem;}
+
+  /* ---------- ABOUT / TRUST ---------- */
+  .about{
+    background:var(--navy);
+    color:var(--white);
+    padding:80px 6%;
+    display:grid;
+    grid-template-columns:1.1fr 1fr;
+    gap:50px;
+    align-items:center;
+  }
+  .about h2{font-size:2rem;margin-bottom:20px;}
+  .about p{color:#dbe4ec;margin-bottom:16px;font-size:1.02rem;}
+  .trust-stats{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:24px;
+  }
+  .stat{
+    background:rgba(255,255,255,0.06);
+    border-radius:10px;
+    padding:26px 20px;
+    text-align:center;
+    border:1px solid rgba(255,255,255,0.1);
+  }
+  .stat h3{font-size:1.8rem;color:var(--accent);}
+  .stat p{color:#c7d2db;font-size:0.9rem;margin-top:6px;}
+
+  @media(max-width:768px){
+    .about{grid-template-columns:1fr;}
+  }
+
+  /* ---------- CONTACT ---------- */
+  .contact{
+    padding:80px 6%;
+    background:var(--light);
+    text-align:center;
+  }
+  .contact h2{font-size:2rem;color:var(--navy);margin-bottom:14px;}
+  .contact p{color:var(--steel);margin-bottom:34px;font-size:1.05rem;}
+  .contact-cards{
+    display:flex;justify-content:center;gap:24px;flex-wrap:wrap;
+  }
+  .contact-card{
+    background:var(--white);
+    padding:30px 34px;
+    border-radius:10px;
+    box-shadow:0 6px 20px rgba(0,0,0,0.06);
+    min-width:220px;
+  }
+  .contact-card h4{color:var(--navy);margin-bottom:8px;}
+  .contact-card a{color:var(--blue);font-weight:700;font-size:1.1rem;}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:var(--navy);
+    color:#aebccb;
+    text-align:center;
+    padding:30px 6%;
+    font-size:0.9rem;
+  }
+  footer strong{color:var(--white);}
+</style>
+</head>
+<body>
+
+<!-- FIXED SOCIAL/CONTACT RAIL -->
+<div class="social-rail">
+  <a href="#" aria-label="Facebook">
+    <svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12z"/></svg>
+  </a>
+  <a href="#" aria-label="Instagram">
+    <svg viewBox="0 0 24 24"><path d="M12 2c2.7 0 3 0 4.1.06 1.1.05 1.8.22 2.4.46.7.27 1.2.63 1.7 1.13.5.5.86 1 1.13 1.7.24.6.41 1.3.46 2.4C21.94 9 22 9.3 22 12s0 3-.06 4.1c-.05 1.1-.22 1.8-.46 2.4a4.6 4.6 0 0 1-1.13 1.7c-.5.5-1 .86-1.7 1.13-.6.24-1.3.41-2.4.46C15 21.94 14.7 22 12 22s-3 0-4.1-.06c-1.1-.05-1.8-.22-2.4-.46a4.6 4.6 0 0 1-1.7-1.13 4.6 4.6 0 0 1-1.13-1.7c-.24-.6-.41-1.3-.46-2.4C2.06 15 2 14.7 2 12s0-3 .06-4.1c.05-1.1.22-1.8.46-2.4.27-.7.63-1.2 1.13-1.7.5-.5 1-.86 1.7-1.13.6-.24 1.3-.41 2.4-.46C9 2.06 9.3 2 12 2zm0 1.8c-2.66 0-2.97 0-4.02.06-.87.04-1.34.18-1.65.3-.42.16-.72.35-1.03.66-.31.31-.5.61-.66 1.03-.12.31-.26.78-.3 1.65C4.29 8.7 4.28 9.01 4.28 12s0 3.3.06 4.02c.04.87.18 1.34.3 1.65.16.42.35.72.66 1.03.31.31.61.5 1.03.66.31.12.78.26 1.65.3 1.05.06 1.36.06 4.02.06s2.97 0 4.02-.06c.87-.04 1.34-.18 1.65-.3.42-.16.72-.35 1.03-.66.31-.31.5-.61.66-1.03.12-.31.26-.78.3-1.65.06-.72.06-1.03.06-4.02s0-3.3-.06-4.02c-.04-.87-.18-1.34-.3-1.65a2.8 2.8 0 0 0-.66-1.03 2.8 2.8 0 0 0-1.03-.66c-.31-.12-.78-.26-1.65-.3C14.97 3.8 14.66 3.8 12 3.8zm0 3.05a5.15 5.15 0 1 1 0 10.3 5.15 5.15 0 0 1 0-10.3zm0 8.5a3.35 3.35 0 1 0 0-6.7 3.35 3.35 0 0 0 0 6.7zm6.55-8.7a1.2 1.2 0 1 1-2.4 0 1.2 1.2 0 0 1 2.4 0z"/></svg>
+  </a>
+  <a href="https://wa.me/441727898890" aria-label="WhatsApp" target="_blank">
+    <svg viewBox="0 0 24 24" fill-rule="evenodd"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.33 4.95L2 22l5.29-1.39a9.9 9.9 0 0 0 4.75 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C22 6.45 17.5 2 12.04 2zm0 18.06h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.14.82.84-3.06-.2-.31a8.15 8.15 0 0 1-1.25-4.36c0-4.5 3.66-8.16 8.16-8.16 2.18 0 4.23.85 5.77 2.39a8.1 8.1 0 0 1 2.39 5.78c0 4.5-3.66 8.16-8.07 8.16zm4.47-6.12c-.24-.12-1.44-.71-1.66-.79-.22-.08-.39-.12-.55.12-.16.24-.63.79-.78.95-.14.16-.29.18-.53.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.11-.49.11-.11.24-.29.36-.43.12-.14.16-.24.24-.4.08-.16.04-.31-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.42-.55-.42-.14 0-.31-.02-.47-.02-.16 0-.43.06-.65.31-.22.24-.86.84-.86 2.05 0 1.21.88 2.38 1 2.54.12.16 1.73 2.64 4.2 3.7.59.25 1.05.4 1.41.51.59.19 1.13.16 1.56.1.48-.07 1.44-.59 1.64-1.15.2-.57.2-1.05.14-1.15-.06-.1-.22-.16-.46-.28z"/></svg>
+  </a>
+  <a href="tel:+441727898890" aria-label="Call MFG Car Wash Centre">
+    <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.4 21 3 13.6 3 4.5c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.3 1L6.6 10.8z"/></svg>
+  </a>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">MFG <span>Car Wash Centre</span></div>
+  <nav>
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M4 7h16M4 12h16M4 17h16"/>
+    </svg>
+  </button>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <h1>Coventry's Trusted <span class="highlight">Hand Car Wash</span> &amp; Valeting Specialists</h1>
+  <p>MFG Car Wash Centre delivers a thorough, careful clean for every vehicle — from a quick exterior wash to full interior detailing. Convenient, affordable, and always attentive to detail.</p>
+  <div class="btn-group">
+    <a href="tel:+441727898890" class="btn btn-primary">Call Now: 01727 898890</a>
+    <a href="#services" class="btn btn-outline">View Services</a>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-title">
+    <h2>Our Services</h2>
+    <p>Straightforward pricing, no hidden extras.</p>
+  </div>
+  <div class="service-grid">
+    <div class="service-card">
+      <h3>Exterior Hand Wash</h3>
+      <p>Full body wash, wheel clean, tyre shine and dry finish for a spotless exterior.</p>
+      <div class="price-tag">From £12</div>
+    </div>
+    <div class="service-card">
+      <h3>Interior Valet</h3>
+      <p>Vacuum, dashboard wipe-down, window clean and upholstery freshen-up.</p>
+      <div class="price-tag">From £20</div>
+    </div>
+    <div class="service-card">
+      <h3>Full Valet Package</h3>
+      <p>Complete inside-and-out treatment including mats, seats, and door shuts.</p>
+      <div class="price-tag">From £35</div>
+    </div>
+    <div class="service-card">
+      <h3>Engine Bay Clean</h3>
+      <p>Careful degreasing and rinse to keep your engine bay looking well maintained.</p>
+      <div class="price-tag">From £15</div>
+    </div>
+    <div class="service-card">
+      <h3>Alloy Wheel Detailing</h3>
+      <p>Deep clean for alloys, removing brake dust and road grime for a lasting shine.</p>
+      <div class="price-tag">From £10</div>
+    </div>
+    <div class="service-card">
+      <h3>Van &amp; Fleet Washing</h3>
+      <p>Reliable washing for vans and small fleets, with flexible scheduling available.</p>
+      <div class="price-tag">Get a quote</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT / TRUST -->
+<section class="about" id="about">
+  <div>
+    <h2>Why Choose MFG Car Wash Centre</h2>
+    <p>Based in Coventry, MFG Car Wash Centre focuses on doing the basics properly — careful hand washing, attention to detail, and a straightforward service every time you visit.</p>
+    <p>Whether you're popping in for a quick exterior wash or booking a full valet, our team treats every vehicle with the same level of care.</p>
+    <a href="tel:+441727898890" class="btn btn-primary">Book Your Wash Today</a>
+  </div>
+  <div class="trust-stats">
+    <div class="stat"><h3>7 Days</h3><p>Open every day of the week</p></div>
+    <div class="stat"><h3>100%</h3><p>Hand wash, no automated damage</p></div>
+    <div class="stat"><h3>Local</h3><p>Proudly serving Coventry</p></div>
+    <div class="stat"><h3>Fast</h3><p>Quick turnaround, minimal waiting</p></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <h2>Get In Touch</h2>
+  <p>Call, WhatsApp, or drop by — we're ready to get your car looking its best.</p>
+  <div class="contact-cards">
+    <div class="contact-card">
+      <h4>Call Us</h4>
+      <a href="tel:+441727898890">+44 1727 898890</a>
+    </div>
+    <div class="contact-card">
+      <h4>WhatsApp</h4>
+      <a href="https://wa.me/441727898890" target="_blank">Message Us</a>
+    </div>
+    <div class="contact-card">
+      <h4>Location</h4>
+      <a href="#">Coventry, UK</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>MFG Car Wash Centre</strong> — Coventry, United Kingdom</p>
+  <p>&copy; 2026 MFG Car Wash Centre. All rights reserved.</p>
+</footer>
+
+<script>
+  const menuToggle = document.querySelector('.menu-toggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+
+  menuToggle.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', isOpen);
+  });
+
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    const isClickInside = mobileMenu.contains(e.target) || menuToggle.contains(e.target);
+    if (!isClickInside && mobileMenu.classList.contains('open')) {
+      mobileMenu.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    }
+  });
+</script>
+</body>
+</html>

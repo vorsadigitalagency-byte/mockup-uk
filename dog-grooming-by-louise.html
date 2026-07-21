@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dog Grooming by Louise | Leicester Dog Groomer</title>
+<meta name="description" content="Dog Grooming by Louise — a friendly, five-star-rated dog grooming service in Glenfield, Leicester. Patient, careful grooms for nervous and confident dogs alike.">
+<style>
+  :root{
+    --bg:#F7F9F5;
+    --bg-alt:#E9EFE3;
+    --ink:#2A2E26;
+    --text-soft:#5D6555;
+    --rose:#7C9070;
+    --rose-deep:#5C7050;
+    --line:rgba(42,46,38,0.1);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:'Georgia', 'Iowan Old Style', serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .sans{ font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+  .wrap{ max-width:1100px; margin:0 auto; padding:0 24px; }
+  a{ color:inherit; text-decoration:none; }
+
+  /* header */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(251,247,244,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{ display:flex; align-items:center; justify-content:space-between; padding:18px 24px; max-width:1100px; margin:0 auto; }
+  .brand{ font-size:1.3rem; font-weight:700; letter-spacing:0.3px; }
+  .brand span{ color:var(--rose-deep); }
+  nav.links{ display:flex; gap:28px; font-family:inherit; font-size:0.95rem; }
+  nav.links a{ opacity:0.8; transition:opacity 0.2s; }
+  nav.links a:hover{ opacity:1; color:var(--rose-deep); }
+  .nav-cta{
+    font-family:inherit; background:var(--rose); color:#fff; padding:10px 20px;
+    border-radius:30px; font-size:0.9rem; white-space:nowrap;
+  }
+  @media (max-width:760px){ nav.links{ display:none; } }
+
+  .menu-toggle{
+    display:none;
+    background:none;
+    border:none;
+    color:var(--rose-deep);
+    padding:6px;
+    cursor:pointer;
+  }
+  @media (max-width:760px){
+    .menu-toggle{display:flex; align-items:center; justify-content:center;}
+  }
+  .mobile-menu{
+    display:none;
+    position:absolute;
+    top:100%;
+    left:0;
+    right:0;
+    background:#f7f9f5;
+    flex-direction:column;
+    padding:12px 24px;
+    border-bottom:1px solid var(--line);
+  }
+  .mobile-menu.open{display:flex;}
+  .mobile-menu a{
+    color:var(--rose-deep);
+    padding:12px 0;
+    font-size:0.95rem;
+    font-weight:600;
+    border-bottom:1px solid var(--line);
+  }
+  .mobile-menu a:last-child{border-bottom:none;}
+  body:has(.mobile-menu.open) .social-rail{
+    display:none;
+  }
+
+  /* hero */
+  .hero{ padding:80px 0 60px; }
+  .hero-grid{ display:grid; grid-template-columns:1.1fr 0.9fr; gap:48px; align-items:center; }
+  .eyebrow{
+    font-family:inherit; text-transform:uppercase; letter-spacing:2px; font-size:0.78rem;
+    color:var(--rose-deep); font-weight:600;
+  }
+  h1{ font-size:2.9rem; line-height:1.15; margin:16px 0 20px; font-weight:400; }
+  h1 em{ font-style:italic; color:var(--rose-deep); }
+  .lead{ color:var(--text-soft); max-width:46ch; font-size:1.08rem; }
+  .cta-row{ display:flex; gap:14px; margin-top:32px; flex-wrap:wrap; }
+  .btn{
+    font-family:inherit; padding:14px 26px; border-radius:30px; font-size:0.95rem;
+    display:inline-flex; align-items:center; gap:8px;
+  }
+  .btn-primary{ background:var(--rose-deep); color:#fff; }
+  .btn-primary:hover{ background:#8f584d; }
+  .btn-ghost{ border:1px solid var(--line); color:var(--ink); }
+  .btn-ghost:hover{ border-color:var(--rose-deep); }
+
+  .hero-visual{ display:flex; justify-content:center; }
+  .hero-visual svg{ width:100%; max-width:340px; }
+
+  /* trust strip */
+  .trust-strip{
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    padding:22px 0; background:var(--bg-alt);
+  }
+  .trust-strip .wrap{ display:flex; justify-content:space-around; flex-wrap:wrap; gap:18px; text-align:center; }
+  .trust-item{ font-family:inherit; font-size:0.92rem; color:var(--text-soft); }
+  .trust-item strong{ display:block; color:var(--ink); font-size:1rem; margin-bottom:2px; }
+
+  /* section shared */
+  section{ padding:80px 0; }
+  h2{ font-size:2.1rem; font-weight:400; margin-bottom:14px; }
+  .section-intro{ max-width:56ch; color:var(--text-soft); margin-bottom:48px; }
+
+  /* services */
+  .services-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:24px; }
+  .service-card{
+    background:#fff; border:1px solid var(--line); border-radius:16px; padding:30px 26px;
+    transition:transform 0.2s, box-shadow 0.2s;
+  }
+  .service-card:hover{ transform:translateY(-4px); box-shadow:0 12px 30px rgba(46,38,34,0.08); }
+  .service-card h3{ font-size:1.2rem; font-weight:600; margin-bottom:8px; }
+  .service-card p{ font-family:inherit; color:var(--text-soft); font-size:0.95rem; margin-bottom:16px; }
+  .price{ font-family:inherit; color:var(--rose-deep); font-weight:700; font-size:1.05rem; }
+  @media (max-width:820px){ .services-grid{ grid-template-columns:1fr; } }
+
+  /* process */
+  .process{ background:var(--bg-alt); }
+  .process-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:32px; }
+  .process-item{ text-align:left; }
+  .process-num{
+    width:42px; height:42px; border-radius:50%; background:var(--rose); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-family:inherit; font-weight:700; margin-bottom:16px;
+  }
+  .process-item h3{ font-size:1.1rem; font-weight:600; margin-bottom:8px; }
+  .process-item p{ font-family:inherit; color:var(--text-soft); font-size:0.95rem; }
+  @media (max-width:820px){ .process-grid{ grid-template-columns:1fr; } }
+
+  /* about */
+  .about-grid{ display:grid; grid-template-columns:0.8fr 1.2fr; gap:48px; align-items:center; }
+  .about-visual{ display:flex; justify-content:center; }
+  .about-visual svg{ width:160px; }
+  @media (max-width:820px){ .about-grid{ grid-template-columns:1fr; } .about-visual{ order:-1; } }
+
+  /* hours + contact */
+  .contact{ background:var(--rose-deep); color:#fff; }
+  .contact h2{ color:#fff; }
+  .contact .section-intro{ color:rgba(255,255,255,0.85); }
+  .contact-grid{ display:grid; grid-template-columns:1fr 1fr; gap:40px; }
+  .contact-card{
+    background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.18);
+    border-radius:16px; padding:28px;
+  }
+  .contact-card h3{ font-size:1.1rem; font-weight:600; margin-bottom:14px; }
+  .contact-line{ font-family:inherit; display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.12); font-size:0.95rem; }
+  .contact-line:last-child{ border-bottom:none; }
+  .contact-btns{ display:flex; flex-direction:column; gap:14px; }
+  .contact-btns .btn{ justify-content:center; font-size:1rem; }
+  .btn-white{ background:#fff; color:var(--rose-deep); }
+  .btn-outline-white{ border:1px solid rgba(255,255,255,0.5); color:#fff; }
+  @media (max-width:760px){ .contact-grid{ grid-template-columns:1fr; } }
+
+  footer{ padding:32px 0; text-align:center; font-family:inherit; color:var(--text-soft); font-size:0.85rem; }
+
+  /* social rail */
+  .social-rail{
+    position:fixed; right:22px; top:50%; transform:translateY(-50%);
+    display:flex; flex-direction:column; gap:14px; z-index:60;
+  }
+  .social-rail a{
+    width:44px; height:44px; border-radius:50%; background:#fff;
+    border:1px solid var(--line); display:flex; align-items:center; justify-content:center;
+    box-shadow:0 6px 16px rgba(46,38,34,0.12); transition:transform 0.2s, background 0.2s;
+  }
+  .social-rail a:hover{ transform:translateY(-2px); background:var(--rose); }
+  .social-rail a:hover svg{ stroke:#fff; fill:#fff; }
+  .social-rail svg{ width:20px; height:20px; stroke:var(--rose-deep); transition:stroke 0.2s, fill 0.2s; }
+  @media (max-width:600px){
+    .social-rail{ right:10px; gap:10px; }
+    .social-rail a{ width:36px; height:36px; }
+    .social-rail svg{ width:16px; height:16px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="social-rail">
+  <a href="#" aria-label="Facebook">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+  </a>
+  <a href="#" aria-label="Instagram">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+  </a>
+  <a href="https://wa.me/447853311627" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20.5 3.5A10 10 0 0 0 3.6 17L2 22l5.1-1.6A10 10 0 1 0 20.5 3.5z"/><path d="M8.5 8.5c0 4 3 7 7 7 .8 0 1.3-.7 1.3-1.4v-1c0-.3-.2-.5-.5-.6l-1.8-.5c-.3-.1-.5 0-.7.2l-.5.6c-1.2-.6-2.2-1.6-2.8-2.8l.6-.5c.2-.2.3-.4.2-.7l-.5-1.8c-.1-.3-.3-.5-.6-.5h-1c-.7 0-1.4.5-1.4 1.3z"/></svg>
+  </a>
+  <a href="tel:+447853311627" aria-label="Call">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.4 2.1L8.1 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.9 2.2z"/></svg>
+  </a>
+</div>
+
+<header>
+  <div class="nav">
+    <div class="brand">Dog Grooming by <span>Louise</span></div>
+    <nav class="links sans">
+      <a href="#services">Services</a>
+      <a href="#process">How it works</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="tel:+447853311627" class="nav-cta sans">Call 07853 311627</a>
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M4 7h16M4 12h16M4 17h16"/>
+      </svg>
+    </button>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#services">Services</a>
+      <a href="#process">How it works</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow sans">Dog grooming · Glenfield, Leicester</span>
+      <h1>Patient, careful grooming <em>your dog</em> will actually enjoy.</h1>
+      <p class="lead sans">Dog Grooming by Louise is a one-to-one grooming service in Glenfield, known for taking the time nervous dogs need — and getting confident dogs looking their best, every visit.</p>
+      <div class="cta-row">
+        <a href="tel:+447853311627" class="btn btn-primary sans">Call 07853 311627</a>
+        <a href="#services" class="btn btn-ghost sans">See services &amp; pricing</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <svg viewBox="0 0 200 200" fill="none">
+        <circle cx="100" cy="100" r="92" fill="#7C9070" opacity="0.12"/>
+        <path d="M100 150c-24 0-40-16-40-35 0-14 12-26 26-26 5 0 9 1 13 4 4-3 8-4 13-4 14 0 26 12 26 26 0 19-16 35-38 35z" fill="#7C9070"/>
+        <ellipse cx="72" cy="82" rx="11" ry="14" fill="#7C9070"/>
+        <ellipse cx="128" cy="82" rx="11" ry="14" fill="#7C9070"/>
+        <circle cx="70" cy="60" r="9" fill="#7C9070"/>
+        <circle cx="130" cy="60" r="9" fill="#7C9070"/>
+        <circle cx="100" cy="50" r="9" fill="#7C9070"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<div class="trust-strip">
+  <div class="wrap">
+    <div class="trust-item"><strong>5.0 star rated</strong>Loved by local dog owners</div>
+    <div class="trust-item"><strong>Nervous dogs welcome</strong>Extra time, no rushing</div>
+    <div class="trust-item"><strong>One groomer, always Louise</strong>No handoffs, no surprises</div>
+    <div class="trust-item"><strong>Glenfield, Leicester</strong>Easy to find, easy to park</div>
+  </div>
+</div>
+
+<section id="services">
+  <div class="wrap">
+    <span class="eyebrow sans">Services</span>
+    <h2>Grooming that suits your dog.</h2>
+    <p class="section-intro sans">Every appointment starts with a quick chat about your dog's coat and temperament. Prices below are a guide — Louise will confirm before starting any groom.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <h3>Bath &amp; Brush</h3>
+        <p class="sans">Shampoo, conditioning rinse, blow-dry and full brush-out. A good refresh between full grooms.</p>
+        <div class="price">From £22</div>
+      </div>
+      <div class="service-card">
+        <h3>Full Groom</h3>
+        <p class="sans">Bath, blow-dry, breed-appropriate clip or scissor finish, ear and nail care included.</p>
+        <div class="price">From £38</div>
+      </div>
+      <div class="service-card">
+        <h3>Puppy Introduction</h3>
+        <p class="sans">A short, reward-led first visit to build confidence before their first proper groom.</p>
+        <div class="price">£15</div>
+      </div>
+      <div class="service-card">
+        <h3>Nail Trim &amp; File</h3>
+        <p class="sans">Quick, calm nail care on its own — useful between full grooms or for older dogs.</p>
+        <div class="price">£10</div>
+      </div>
+      <div class="service-card">
+        <h3>De-shedding Treatment</h3>
+        <p class="sans">Undercoat rake and treatment for heavy-shedding breeds, done in stages to avoid stress.</p>
+        <div class="price">From £28</div>
+      </div>
+      <div class="service-card">
+        <h3>Hand Stripping</h3>
+        <p class="sans">Traditional hand-stripping for wire-coated breeds, keeping the coat's natural texture.</p>
+        <div class="price">From £45</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="process" id="process">
+  <div class="wrap">
+    <span class="eyebrow sans">How it works</span>
+    <h2>Simple to book, easy to trust.</h2>
+    <div class="process-grid">
+      <div class="process-item">
+        <div class="process-num sans">1</div>
+        <h3>Call or message Louise</h3>
+        <p class="sans">Tell her a bit about your dog — breed, coat, and how they usually cope with grooming.</p>
+      </div>
+      <div class="process-item">
+        <div class="process-num sans">2</div>
+        <h3>Book your appointment</h3>
+        <p class="sans">One dog, one groomer, no overlapping bookings — so your dog gets full attention throughout.</p>
+      </div>
+      <div class="process-item">
+        <div class="process-num sans">3</div>
+        <h3>Collect a happy, groomed dog</h3>
+        <p class="sans">Louise will let you know how it went and flag anything worth keeping an eye on.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div class="about-visual">
+      <svg viewBox="0 0 160 160" fill="none">
+        <rect x="10" y="10" width="140" height="140" rx="20" fill="#7C9070" opacity="0.15"/>
+        <path d="M80 122c-20 0-33-13-33-29 0-12 10-22 22-22 4 0 8 1 11 3 3-2 7-3 11-3 12 0 22 10 22 22 0 16-13 29-33 29z" fill="#7C9070"/>
+        <circle cx="58" cy="66" r="8" fill="#7C9070"/>
+        <circle cx="102" cy="66" r="8" fill="#7C9070"/>
+        <circle cx="80" cy="54" r="8" fill="#7C9070"/>
+      </svg>
+    </div>
+    <div>
+      <span class="eyebrow sans">About Louise</span>
+      <h2>Grooming built on patience, not the clock.</h2>
+      <p class="sans" style="color:var(--text-soft); margin-top:14px; max-width:52ch;">Louise has built a loyal following in Glenfield by treating every dog as an individual — nervous dogs get extra time and a calmer pace, while older dogs are handled with the extra care they need to stay comfortable throughout. Owners consistently mention how relaxed their dogs are afterwards, and how much care goes into getting the coat exactly right.</p>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <span class="eyebrow sans" style="color:#fff; opacity:0.85;">Contact</span>
+    <h2>Book your dog in with Louise.</h2>
+    <p class="section-intro sans">Based in Glenfield, Leicester, appointment-only. Call or message on WhatsApp — Louise will get back to you the same day.</p>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <h3 class="sans">Opening hours</h3>
+        <div class="contact-line sans"><span>Monday – Friday</span><span>8:00 – 18:00</span></div>
+        <div class="contact-line sans"><span>Saturday</span><span>8:00 – 13:00</span></div>
+        <div class="contact-line sans"><span>Sunday</span><span>Closed</span></div>
+      </div>
+      <div class="contact-card contact-btns">
+        <a href="tel:+447853311627" class="btn btn-white sans">Call 07853 311627</a>
+        <a href="https://wa.me/447853311627" target="_blank" rel="noopener noreferrer" class="btn btn-outline-white sans">Message on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap sans">
+    &copy; 2026 Dog Grooming by Louise, Glenfield, Leicester. All rights reserved.
+  </div>
+</footer>
+
+<script>
+  const menuToggle = document.querySelector('.menu-toggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+
+  menuToggle.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', isOpen);
+  });
+
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    const isClickInside = mobileMenu.contains(e.target) || menuToggle.contains(e.target);
+    if (!isClickInside && mobileMenu.classList.contains('open')) {
+      mobileMenu.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    }
+  });
+</script>
+</body>
+</html>
